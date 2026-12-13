@@ -1,0 +1,27 @@
+/data/raw/
+/data/processed/
+/data/manifests/
+/outputs/
+*.pt
+*.pth
+*.ckpt
+*.npz
+.venv/
+/.tools/
+/web/node_modules/
+/web/dist/
+__pycache__/
+.pytest_cache/
+
+# Additional exclusions
+*.zip
+*.jpg
+*.jpeg
+*.onnx
+.env
+.env.*
+!.env.example
+*.log
+.ipynb_checkpoints/
+node_modules/
+venv/
