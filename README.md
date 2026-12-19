@@ -25,6 +25,18 @@ Missing-person reports may rely on a childhood photograph even when a recent pho
 3. **Fine-tune ResNet-18.** Training started with a new identity head and then unfroze the final residual stage. ArcFace, embedding distillation, and consistency between genuine pairs guided training. The inference backbone has **24.02 million parameters**.
 4. **Calibrate and evaluate.** We calibrated the cosine similarity threshold on validation pairs and then evaluated the chosen model on held-out pairs. Recall measures how many genuine pairs passed the cutoff. The false acceptance rate measures how many impostor pairs passed it.
 
+### How we selected the pretrained baseline
+
+The exploratory AgeDB comparison kept the pretrained weights frozen. At a shared **0.50** cosine threshold, ResNet-18 + ArcFace led the three models in overall accuracy and recall. After fitting separate thresholds on validation pairs, MobileFaceNet had the highest overall accuracy and ResNet + AdaFace had the lowest false acceptance rate.
+
+| Pretrained model | Fixed-threshold accuracy | Calibrated accuracy | Calibrated recall | Calibrated false acceptance rate |
+| --- | ---: | ---: | ---: | ---: |
+| MobileFaceNet + ArcFace | 63.96% | **94.92%** | **91.00%** | 1.17% |
+| ResNet-18 + ArcFace | **71.00%** | 94.63% | 90.14% | 0.88% |
+| ResNet + AdaFace | 64.29% | 93.78% | 88.21% | **0.65%** |
+
+We chose **ResNet-18 + ArcFace** for fine-tuning because its calibrated childhood-transition recall was **61.51%**, compared with **57.11%** for MobileFaceNet + ArcFace. Its false acceptance rate on those transitions was **0.24%**, compared with **0.59%** for MobileFaceNet + ArcFace. These are exploratory model-selection results. The final fine-tuning evaluation uses a separate held-out protocol below.
+
 ## Results
 
 ### Held-out pair verification
@@ -93,6 +105,16 @@ The homepage and temporary gallery open immediately after setup. To enable face 
 | [startup](startup/) | Windows setup and local startup script |
 
 The [hosted gallery](https://d38yel2wm5lqvg.cloudfront.net/demo) opens the browser gallery. The downloadable app adds optional local inference. It does not register private reporting, account, or admin endpoints. The original research datasets, account records, and trained checkpoint are excluded. See the [repository license](LICENSE) for the public code. The launcher can fetch YuNet from OpenCV when an encoder is present.
+
+## Technologies
+
+| Area | Stack |
+| --- | --- |
+| Interface | Next.js, React, TypeScript |
+| Local API | Python, FastAPI |
+| Face processing | OpenCV YuNet and five-point alignment |
+| Research and inference | ResNet-18, ArcFace, PyTorch, ONNX Runtime |
+| Original hosting | AWS and CloudFront |
 
 ## Documentation
 
