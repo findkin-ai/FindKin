@@ -301,9 +301,6 @@ html:has(.account-dialog[open]){overflow:hidden}
 .sign-card .password-box input{width:100%;padding-right:46px;margin:0}
 .sign-card .password-toggle{position:absolute;right:2px;top:2px;bottom:2px;display:grid;place-items:center;width:42px;border:0;border-radius:8px;background:none;color:var(--muted);padding:0}
 .password-toggle:hover{color:var(--teal)}
-.otp-address{display:flex;gap:8px;align-items:center}
-.otp-address svg{flex-shrink:0}
-.email-otp{font-size:20px;letter-spacing:.2em;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.auth .sign-card{padding:20px 17px;gap:18px}.account-tabs a{font-size:13px;gap:4px}.auth-links{font-size:13px}.auth{padding-top:24px}}
 @media(max-width:364px){.account-tabs svg{display:none}}
 
