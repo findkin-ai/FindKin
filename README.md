@@ -4,7 +4,7 @@
 
 **Cross-age face verification research for missing-person photo review**
 
-[Research approach](#research-approach) · [Results](#results) · [Dataset acknowledgments](#dataset-acknowledgments) · [Public showcase](#public-showcase)
+[Research approach](#research-approach) · [Results](#results) · [Dataset acknowledgments](#dataset-acknowledgments) · [Run locally](#run-locally)
 
 </div>
 
@@ -57,18 +57,19 @@ Thank you to the dataset creators and maintainers whose work supported this rese
 | [FEI Face Database](https://fei.edu.br/~cet/facedatabase.html) | 2,083 | Same-session variation in view and appearance |
 | [FG-NET Aging Database](https://doi.org/10.1049/iet-bmt.2014.0053) | 996 | Additional longitudinal face photos |
 
-Each dataset is subject to its own terms. This repository includes a runnable showcase and a separate reference for the reporting, review, and matching implementation. Research images, prepared datasets, trained weights, and private case records remain outside the public repository.
+Each dataset is subject to its own terms. This repository includes the runnable local gallery and source for the reporting, review, and matching implementation. Research images, prepared datasets, trained weights, and private case records remain outside the public repository.
 
-## Public showcase
+## Run locally
 
-The [standalone showcase](showcase/) includes the FindKin homepage and the public gallery interface. Find the non-authentication frontend and backend implementation in the [source reference](source/). You can select a query photo, add a temporary gallery, and clear both. The public version keeps gallery photos in the browser and has live face matching disabled.
+Download or clone the repository. On Windows, install Node.js 20 or newer and 64-bit Python 3.11 or newer first, then double-click [START_FINDKIN.bat](START_FINDKIN.bat). The first start installs dependencies, builds the frontend, and opens the app in your browser. The console shows the local address and lets you stop the server.
 
-To run it locally with Node.js 20 or newer:
+The homepage and temporary gallery open immediately after setup. To enable face matching, add an authorized compatible ONNX encoder using the [model instructions](models/README.md). The gallery prepares each photo once per session and keeps the resulting embeddings in browser memory. Clear the gallery, refresh, or close the tab to discard them. There is no demo database.
 
-```bash
-cd showcase/frontend
-npm ci
-npm run dev
-```
+| Folder | What you can find there |
+| --- | --- |
+| [frontend](frontend/) | Runnable Next.js homepage and gallery, plus reporting and review components for reference |
+| [backend](backend/) | Local gallery API and the source for private case-management workflows |
+| [models](models/) | Model adapter, scoring research and model setup instructions |
+| [startup](startup/) | Windows setup and local startup script |
 
-Open the local address printed by Next.js. See the [showcase README](showcase/README.md) for the release scope and the [repository license](LICENSE) for the public code.
+The downloadable app is a local research demo. It does not register private reporting, account, or admin endpoints. The original research datasets, account records, and trained checkpoint are excluded. See the [repository license](LICENSE) for the public code. The launcher can fetch YuNet from OpenCV when an encoder is present.

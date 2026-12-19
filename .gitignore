@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FindKin private artifacts and local builds
+.local-runtime/
+frontend/out/
+models/*.onnx
+!models/face_detection_yunet_2023mar.onnx
+*.sqlite
+*.sqlite3
+*.db
+private/
