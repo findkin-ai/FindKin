@@ -37,7 +37,7 @@ The test used **53,440 pairs**. Of these, 50,425 were cross-age pairs and 3,246 
 | Cross-age accuracy | 94.94% | **95.70%** |
 | Cross-age recall | 90.75% | **92.36%** |
 | Child-to-adult recall | 67.41% | **75.97%** |
-| Ages 0–5 to adulthood recall | 23.88% | **48.13%** |
+| Ages 0–5 to adulthood recall | 23.88% | **53.13%** |
 | Cross-age false acceptance rate | 0.87% | 0.96% |
 
 Fine-tuning improved child-to-adult recall by **8.56 percentage points** and youngest-group recall by **24.25 points**. It also increased the cross-age false acceptance rate slightly. In the youngest group, the model still missed more than half of genuine pairs.
