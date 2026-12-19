@@ -8,6 +8,8 @@
 
 [Research approach](#research-approach) · [Results](#results) · [Dataset acknowledgments](#dataset-acknowledgments) · [Run locally](#run-locally)
 
+[Original FindKin website](https://d38yel2wm5lqvg.cloudfront.net/) · [Original FindKin demo](https://d38yel2wm5lqvg.cloudfront.net/demo)
+
 </div>
 
 Missing-person reports may rely on a childhood photograph even when a recent photo is available for comparison. FindKin studies how well a compact face model can compare two authorized photos taken years apart. A similarity score can support human review. An independent reviewer must verify identity.
@@ -68,6 +70,11 @@ Thank you to the dataset creators and maintainers whose work supported this rese
 | [FG-NET Aging Database](https://doi.org/10.1049/iet-bmt.2014.0053) | 996 | Additional longitudinal face photos |
 
 Each dataset is subject to its own terms. This repository includes the runnable local gallery and source for the reporting, review, and matching implementation. Research images, prepared datasets, trained weights, and private case records remain outside the public repository.
+
+## Public deployments
+
+- [Original FindKin website](https://d38yel2wm5lqvg.cloudfront.net/) shows the hosted FindKin homepage.
+- [Original FindKin demo](https://d38yel2wm5lqvg.cloudfront.net/demo) opens the public gallery directly. The deployed demo currently has live matching disabled.
 
 ## Run locally
 
