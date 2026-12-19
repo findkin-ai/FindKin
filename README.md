@@ -4,11 +4,21 @@
 
 **Cross-age face verification research for missing-person photo review**
 
+[Explore the live research portfolio](https://findkin-research-demo.mazhar-gufta-2902.chatgpt.site) · [Try the hosted gallery](https://findkin-research-demo.mazhar-gufta-2902.chatgpt.site/demo/)
+
 [Research approach](#research-approach) · [Results](#results) · [Dataset acknowledgments](#dataset-acknowledgments) · [Run locally](#run-locally)
 
 </div>
 
 Missing-person reports may rely on a childhood photograph even when a recent photo is available for comparison. FindKin studies how well a compact face model can compare two authorized photos taken years apart. A similarity score can support human review. An independent reviewer must verify identity.
+
+## Project at a glance
+
+| Research question | What we tested |
+| --- | --- |
+| Can fine-tuning improve comparisons that start with a childhood photo? | We compared pretrained encoders, selected ResNet-18 with ArcFace, and evaluated the fine-tuned model on held-out pairs. |
+| How does the youngest group perform? | Ages 0–5 to adulthood reached **48.13% held-out recall**. A separate no-augmentation variant reached **58.97% validation recall**. |
+| What is available to reviewers? | An account-free hosted gallery preview, public implementation source, and a Windows launcher for local inference with an authorized model. |
 
 ## Research approach
 
@@ -72,4 +82,4 @@ The homepage and temporary gallery open immediately after setup. To enable face 
 | [models](models/) | Model adapter, scoring research and model setup instructions |
 | [startup](startup/) | Windows setup and local startup script |
 
-The downloadable app is a local research demo. It does not register private reporting, account, or admin endpoints. The original research datasets, account records, and trained checkpoint are excluded. See the [repository license](LICENSE) for the public code. The launcher can fetch YuNet from OpenCV when an encoder is present.
+The [hosted gallery](https://findkin-research-demo.mazhar-gufta-2902.chatgpt.site/demo/) is a browser-only preview. The downloadable app adds optional local inference. It does not register private reporting, account, or admin endpoints. The original research datasets, account records, and trained checkpoint are excluded. See the [repository license](LICENSE) for the public code. The launcher can fetch YuNet from OpenCV when an encoder is present.
