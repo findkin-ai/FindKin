@@ -1,15 +1,7 @@
 # FindKin public showcase
 
-FindKin is a private missing and found reporting project. This standalone showcase
-contains the public-facing photo gallery interface, image compression, and the
-helper used to rank scored results. It lets reviewers try selecting and clearing
-a query image and a temporary gallery. Images stay in the browser.
+This runnable Next.js showcase includes the FindKin homepage and a temporary gallery at the Demo link. It accepts images in browser memory and has no account forms, admin interface, real case reporting, or live face matching.
 
-Live face matching is disabled in this public showcase. The trained weights,
-model runtime, private reports and photos, accounts, database, credentials,
-authentication tools, deployment settings, and release scripts are excluded.
+From `showcase/frontend`, install dependencies with `npm ci` and start the application with `npm run dev`. Open the local address printed by Next.js.
 
-## Run locally
-
-Install Node.js 20 or newer. From the frontend directory, run `npm ci`, then
-`npm run dev`. Open the local URL displayed by Next.js.
+See the [source reference](../source/README.md) for the reporting and model implementation. Private authentication, deployment configuration, data, and model weights are excluded.

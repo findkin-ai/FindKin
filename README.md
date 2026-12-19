@@ -57,11 +57,11 @@ Thank you to the dataset creators and maintainers whose work supported this rese
 | [FEI Face Database](https://fei.edu.br/~cet/facedatabase.html) | 2,083 | Same-session variation in view and appearance |
 | [FG-NET Aging Database](https://doi.org/10.1049/iet-bmt.2014.0053) | 996 | Additional longitudinal face photos |
 
-Each dataset is subject to its own terms. This repository distributes the showcase source. Research images, prepared datasets, trained weights, and private case records remain outside the public repository.
+Each dataset is subject to its own terms. This repository includes a runnable showcase and a separate reference for the reporting, review, and matching implementation. Research images, prepared datasets, trained weights, and private case records remain outside the public repository.
 
 ## Public showcase
 
-The [standalone showcase](showcase/) demonstrates the gallery interface. You can select a query photo, add a temporary gallery, and clear both. The public version keeps gallery photos in the browser and has live face matching disabled.
+The [standalone showcase](showcase/) includes the FindKin homepage and the public gallery interface. Find the non-authentication frontend and backend implementation in the [source reference](source/). You can select a query photo, add a temporary gallery, and clear both. The public version keeps gallery photos in the browser and has live face matching disabled.
 
 To run it locally with Node.js 20 or newer:
 
