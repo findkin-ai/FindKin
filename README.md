@@ -4,16 +4,13 @@
 
 **Cross-age face verification research for missing-person photo review**
 
-
-[Research approach](#research-approach) · [Results](#results) · [Dataset acknowledgments](#dataset-acknowledgments) · [Run locally](#run-locally)
-
-[Live FindKin website](https://d38yel2wm5lqvg.cloudfront.net/) · [Open the demo](https://d38yel2wm5lqvg.cloudfront.net/demo)
+[Live website](https://d38yel2wm5lqvg.cloudfront.net/) · [AWS gallery demo](https://d38yel2wm5lqvg.cloudfront.net/demo) · [Run locally](#run-locally) · [Research results](#results)
 
 </div>
 
 Missing-person reports may rely on a childhood photograph even when a recent photo is available for comparison. FindKin studies how well a compact face model can compare two authorized photos taken years apart. A similarity score can support human review. An independent reviewer must verify identity.
 
-## Project at a glance
+## What to review first
 
 | Research question | What we tested |
 | --- | --- |
@@ -70,14 +67,21 @@ Thank you to the dataset creators and maintainers whose work supported this rese
 
 Each dataset is subject to its own terms. This repository includes the runnable local gallery and source for the reporting, review, and matching implementation. Research images, prepared datasets, trained weights, and private case records remain outside the public repository.
 
-## Public deployments
+## Try FindKin
 
-- [Original FindKin website](https://d38yel2wm5lqvg.cloudfront.net/) shows the hosted FindKin homepage.
-- [Original FindKin demo](https://d38yel2wm5lqvg.cloudfront.net/demo) opens the public gallery directly. The deployed demo currently has live matching disabled.
+| Entry point | What it does |
+| --- | --- |
+| [AWS website](https://d38yel2wm5lqvg.cloudfront.net/) | Opens the original FindKin homepage. |
+| [AWS gallery demo](https://d38yel2wm5lqvg.cloudfront.net/demo) | Opens the public photo gallery directly. |
+| [Windows launcher](START_FINDKIN.bat) | Runs the public app locally. Add an authorized compatible encoder to enable matching. |
 
 ## Run locally
 
-Download or clone the repository. On Windows, install Node.js 20 or newer and 64-bit Python 3.11 or newer first, then double-click [START_FINDKIN.bat](START_FINDKIN.bat). The first start installs dependencies, builds the frontend, and opens the app in your browser. The console shows the local address and lets you stop the server.
+1. Install Node.js 20 or later and 64-bit Python 3.11 or later. Download or clone this repository.
+2. Double-click [START_FINDKIN.bat](START_FINDKIN.bat). The first run uses the internet to install dependencies, builds the site, and opens it on localhost.
+3. Open **Gallery demo**. You can try the temporary gallery immediately. For matching, follow the [local model instructions](models/README.md).
+
+See the [local setup and troubleshooting guide](docs/LOCAL_DEMO.md) for manual startup, model readiness, and stopping the server.
 
 The homepage and temporary gallery open immediately after setup. To enable face matching, add an authorized compatible ONNX encoder using the [model instructions](models/README.md). The gallery prepares each photo once per session and keeps the resulting embeddings in browser memory. Clear the gallery, refresh, or close the tab to discard them. There is no demo database.
 
@@ -88,4 +92,13 @@ The homepage and temporary gallery open immediately after setup. To enable face 
 | [models](models/) | Model adapter, scoring research and model setup instructions |
 | [startup](startup/) | Windows setup and local startup script |
 
-The [hosted gallery](https://d38yel2wm5lqvg.cloudfront.net/demo) is a browser-only preview. The downloadable app adds optional local inference. It does not register private reporting, account, or admin endpoints. The original research datasets, account records, and trained checkpoint are excluded. See the [repository license](LICENSE) for the public code. The launcher can fetch YuNet from OpenCV when an encoder is present.
+The [hosted gallery](https://d38yel2wm5lqvg.cloudfront.net/demo) opens the browser gallery. The downloadable app adds optional local inference. It does not register private reporting, account, or admin endpoints. The original research datasets, account records, and trained checkpoint are excluded. See the [repository license](LICENSE) for the public code. The launcher can fetch YuNet from OpenCV when an encoder is present.
+
+## Documentation
+
+| Guide | What it covers |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Frontend, local API, model adapter, and the boundary around private case workflows |
+| [Model card](docs/MODEL_CARD.md) | Model variants, evaluation cohorts, metrics, and limitations |
+| [Contributing](CONTRIBUTING.md) | Local checks, test data, and pull request expectations |
+| [Security and privacy](SECURITY.md) | Reporting issues privately and protecting photos, credentials, and restricted artifacts |
