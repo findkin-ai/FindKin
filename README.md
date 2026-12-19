@@ -4,11 +4,10 @@
 
 **Cross-age face verification research for missing-person photo review**
 
-[Explore the live research portfolio](https://findkin-research-demo.mazhar-gufta-2902.chatgpt.site) · [Try the hosted gallery](https://findkin-research-demo.mazhar-gufta-2902.chatgpt.site/demo/)
 
 [Research approach](#research-approach) · [Results](#results) · [Dataset acknowledgments](#dataset-acknowledgments) · [Run locally](#run-locally)
 
-[Original FindKin website](https://d38yel2wm5lqvg.cloudfront.net/) · [Original FindKin demo](https://d38yel2wm5lqvg.cloudfront.net/demo)
+[Live FindKin website](https://d38yel2wm5lqvg.cloudfront.net/) · [Open the demo](https://d38yel2wm5lqvg.cloudfront.net/demo)
 
 </div>
 
@@ -89,4 +88,4 @@ The homepage and temporary gallery open immediately after setup. To enable face 
 | [models](models/) | Model adapter, scoring research and model setup instructions |
 | [startup](startup/) | Windows setup and local startup script |
 
-The [hosted gallery](https://findkin-research-demo.mazhar-gufta-2902.chatgpt.site/demo/) is a browser-only preview. The downloadable app adds optional local inference. It does not register private reporting, account, or admin endpoints. The original research datasets, account records, and trained checkpoint are excluded. See the [repository license](LICENSE) for the public code. The launcher can fetch YuNet from OpenCV when an encoder is present.
+The [hosted gallery](https://d38yel2wm5lqvg.cloudfront.net/demo) is a browser-only preview. The downloadable app adds optional local inference. It does not register private reporting, account, or admin endpoints. The original research datasets, account records, and trained checkpoint are excluded. See the [repository license](LICENSE) for the public code. The launcher can fetch YuNet from OpenCV when an encoder is present.
