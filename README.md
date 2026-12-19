@@ -15,7 +15,7 @@ Missing-person reports may rely on a childhood photograph even when a recent pho
 | Research question | What we tested |
 | --- | --- |
 | Can fine-tuning improve comparisons that start with a childhood photo? | We compared pretrained encoders, selected ResNet-18 with ArcFace, and evaluated the fine-tuned model on held-out pairs. |
-| How does the youngest group perform? | Ages 0–5 to adulthood reached **53.30% held-out recall**. A separate no-augmentation variant reached **58.97% validation recall**. |
+| How does the youngest group perform? | Ages 0–5 to adulthood reached **53.13% held-out recall**. A separate no-augmentation variant reached **58.57% validation recall**. |
 | What is available to reviewers? | An account-free hosted gallery preview, public implementation source, and a Windows launcher for local inference with an authorized model. |
 
 ## Research approach
@@ -37,14 +37,14 @@ The test used **53,440 pairs**. Of these, 50,425 were cross-age pairs and 3,246 
 | Cross-age accuracy | 94.94% | **95.70%** |
 | Cross-age recall | 90.75% | **92.36%** |
 | Child-to-adult recall | 67.41% | **75.97%** |
-| Ages 0–5 to adulthood recall | 23.88% | **53.30%** |
+| Ages 0–5 to adulthood recall | 23.88% | **53.13%** |
 | Cross-age false acceptance rate | 0.87% | 0.96% |
 
-Fine-tuning improved child-to-adult recall by **8.56 percentage points** and youngest-group recall by **29.42 points**. It also increased the cross-age false acceptance rate slightly. In the youngest group, the model still missed nearly half of genuine pairs.
+Fine-tuning improved child-to-adult recall by **8.56 percentage points** and youngest-group recall by **29.25 points**. It also increased the cross-age false acceptance rate slightly. In the youngest group, the model still missed nearly half of genuine pairs.
 
 ### Childhood-focused validation experiment
 
-A later no-augmentation experiment reached **58.97% recall for ages 0–5 to adulthood** at its selected validation checkpoint. Its child-to-adult recall was **74.54%** and its validation false acceptance rate was **0.80%**. The project did not use this variant as the final model, and the report does not include an independent held-out test for it.
+A later no-augmentation experiment reached **58.57% recall for ages 0–5 to adulthood** at its selected validation checkpoint. The project did not use this variant as the final model, and the report does not include an independent held-out test for it.
 
 ### Robustness and efficiency
 
