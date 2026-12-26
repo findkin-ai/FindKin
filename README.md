@@ -2,6 +2,8 @@
 
 # FindKin
 
+Built by [Mazhar Guftar](https://github.com/mazharguftar).
+
 **Cross-age face verification research for missing-person photo review**
 
 [Live website](https://d38yel2wm5lqvg.cloudfront.net/) · [AWS gallery demo](https://d38yel2wm5lqvg.cloudfront.net/demo) · [Run locally](#run-locally) · [Research results](#results)
